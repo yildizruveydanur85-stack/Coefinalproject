@@ -21,10 +21,27 @@ def main():
 
     print(args.program, args.trace, args.start)
 
-    # TODO: --start verildiyse parse_start ile çevir, hatalıysa mesaj yazıp çık
+    start = 0
+    if args.start is not None:
+        start = parse_start(args.start)
+        if start is None:
+            print("Invalid start address:",args.start)
+            return
+    print("start =", start)
+    
+    memory = Memory()
+    errors = memory.load_program(args.program)
+
+    if errors:
+        for line_number, message in errors:
+            print(f"Line {line_number}: {message}")
+        return
+
+    print("Program loaded.")
     # TODO: Memory() oluştur, load_program çağır
     # TODO: hata listesi doluysa hepsini yazdır ve programı ÇALIŞTIRMA
 
 
 if __name__ == "__main__":
     main()
+    
