@@ -2,6 +2,7 @@
 
 import argparse
 from memory import Memory
+from cpu import CPU
 
 
 def parse_start(text):
@@ -19,16 +20,13 @@ def main():
     parser.add_argument("--start")
     args = parser.parse_args()
 
-    print(args.program, args.trace, args.start)
-
     start = 0
     if args.start is not None:
         start = parse_start(args.start)
         if start is None:
-            print("Invalid start address:",args.start)
+            print("Invalid start address:", args.start)
             return
-    print("start =", start)
-    
+
     memory = Memory()
     errors = memory.load_program(args.program)
 
@@ -37,11 +35,29 @@ def main():
             print(f"Line {line_number}: {message}")
         return
 
-    print("Program loaded.")
-    # TODO: Memory() oluştur, load_program çağır
-    # TODO: hata listesi doluysa hepsini yazdır ve programı ÇALIŞTIRMA
+    original = list(memory.cells)
+
+    cpu = CPU(memory, start)
+    cpu.run()
+    state = cpu.get_final_state()
+
+    print("OUTPUT:")
+    for line in state["outputs"]:
+        print(line)
+
+    if args.trace:
+        print("TRACE:")
+        for line in state["trace"]:
+            print(line)
+
+    print("FINAL STATE:")
+    print(state["reason"])
+    print(state["formatted_registers"])
+
+    for i in range(256):
+        if original[i] != memory.cells[i]:
+            print(f"[{i:02X}] = {memory.cells[i]:02X}")
 
 
 if __name__ == "__main__":
     main()
-    
