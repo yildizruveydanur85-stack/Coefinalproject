@@ -155,7 +155,7 @@ class CPU:
             changes.append(f"R{r:X}: {old_val:02X} -> {self.registers[r]:02X}")
 
         elif opcode == 11:
-            if self.registers[r] == self.registers[0]:
+            if self.registers[r] == self.registers[0] or r == 0:
                 self.pc = xy
                 changes.append(f"PC -> {self.pc:02X}")
             else:
@@ -216,6 +216,7 @@ class CPU:
         if not self.running:
             return
         if self.steps >= 1000:
+            self.current_pc = self.pc
             self.running = False
             self.halt_reason = f"STEP LIMIT REACHED at PC={self.pc:02X}"
             return
