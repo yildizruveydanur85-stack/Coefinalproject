@@ -114,3 +114,4 @@ class Memory:
             errors.append((0, "Program file could not be read."))
 
         return errors
+
