@@ -62,3 +62,30 @@ def test_twos_complement_and_overflow():
     assert state["registers"][6] == 0x80
     assert state["outputs"] == ["3", "-128"]
     assert "OVERFLOW" in state["trace"][6]
+
+def test_unconditional_jump_and_step_limit():
+    mem = Memory()
+    program = [
+        (0x00, 0x20, 0x05),
+        (0x02, 0xB0, 0x06),
+        (0x04, 0x21, 0x99),
+        (0x06, 0xC0, 0x00),
+    ]   
+    load_bytes(mem, program)
+
+    cpu = CPU(mem, start_addr=0x00)
+    cpu.run()
+    state = cpu.get_final_state()
+
+    assert state["reason"] == "HALT at PC=06"
+    assert state["registers"][0] == 0x05
+    assert state["registers"][1] == 0x00
+
+    mem_loop = Memory()
+    load_bytes(mem_loop, [(0x00, 0xB0, 0x00)])
+    cpu_loop = CPU(mem_loop, start_addr=0x00)
+    cpu_loop.run()
+    loop_state = cpu_loop.get_final_state()
+
+    assert loop_state["steps"] == 1000
+    assert loop_state["reason"] == "STEP LIMIT REACHED at PC=00"
