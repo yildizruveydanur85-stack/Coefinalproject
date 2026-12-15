@@ -4,15 +4,7 @@ from float8 import add_float8, decode_float8
 class CPU:
     def __init__(self, memory, start_addr=0x00):
         self.memory = memory
-        self.registers = [0] * 16
-        self.pc = start_addr & 0xFF
-        self.current_pc = self.pc
-        self.ir = 0
-        self.running = True
-        self.steps = 0
-        self.halt_reason = ""
-        self.outputs = []
-        self.trace_logs = []
+        self.reset(start_addr)
 
     def reset(self, start_addr=0x00):
         self.registers = [0] * 16
@@ -85,6 +77,7 @@ class CPU:
             if y in (0, 1, 2, 3):
                 return f"OUTPUT R{r:X} (mode {y})"
             return "INVALID"
+
         return "INVALID"
 
     def execute(self):
@@ -119,14 +112,19 @@ class CPU:
             signed_sum = s_val + t_val
             self.registers[r] = (self.registers[x] + self.registers[y]) & 0xFF
             changes.append(f"R{r:X}: {old_val:02X} -> {self.registers[r]:02X}")
+
             if signed_sum < -128 or signed_sum > 127:
                 changes.append("OVERFLOW")
 
         elif opcode == 6:
             old_val = self.registers[r]
+
             try:
-                self.registers[r] = add_float8(self.registers[x], self.registers[y]) & 0xFF
+                self.registers[r] = add_float8(
+                    self.registers[x], self.registers[y]
+                ) & 0xFF
                 changes.append(f"R{r:X}: {old_val:02X} -> {self.registers[r]:02X}")
+
             except OverflowError:
                 self.running = False
                 self.halt_reason = f"FLOAT OVERFLOW at PC={self.current_pc:02X}"
@@ -150,8 +148,12 @@ class CPU:
         elif opcode == 10:
             old_val = self.registers[r]
             count = y % 8
+
             if count != 0:
-                self.registers[r] = ((old_val >> count) | (old_val << (8 - count))) & 0xFF
+                self.registers[r] = (
+                    (old_val >> count) | (old_val << (8 - count))
+                ) & 0xFF
+
             changes.append(f"R{r:X}: {old_val:02X} -> {self.registers[r]:02X}")
 
         elif opcode == 11:
@@ -164,7 +166,7 @@ class CPU:
         elif opcode == 12:
             self.running = False
             self.halt_reason = f"HALT at PC={self.current_pc:02X}"
-            changes.append("HALT")
+            # HALT has no effect entry in the trace.
 
         elif opcode == 13:
             addr = self.registers[y]
@@ -180,26 +182,24 @@ class CPU:
 
         elif opcode == 15:
             val = self.registers[r]
+
             if y == 0:
                 out = f"{val:02X}"
-                self.outputs.append(out)
-                changes.append(f"OUT: {out}")
             elif y == 1:
                 out = str(self.to_signed(val))
-                self.outputs.append(out)
-                changes.append(f"OUT: {out}")
             elif y == 2:
                 out = chr(val)
-                self.outputs.append(out)
-                changes.append(f"OUT: {out}")
             elif y == 3:
                 out = str(decode_float8(val))
-                self.outputs.append(out)
-                changes.append(f"OUT: {out}")
             else:
                 self.running = False
                 self.halt_reason = f"INVALID INSTRUCTION at PC={self.current_pc:02X}"
                 changes.append("INVALID")
+                out = None
+
+            if out is not None:
+                self.outputs.append(out)
+                changes.append(f"OUT: {out}")
 
         else:
             self.running = False
@@ -210,16 +210,19 @@ class CPU:
             f"{self.steps}: PC={self.current_pc:02X} IR={self.ir:04X} "
             f"{self.disassemble()} | {', '.join(changes)}"
         )
+
         self.trace_logs.append(trace_line)
 
     def step(self):
         if not self.running:
             return
+
         if self.steps >= 1000:
             self.current_pc = self.pc
             self.running = False
             self.halt_reason = f"STEP LIMIT REACHED at PC={self.pc:02X}"
             return
+
         self.fetch()
         self.steps += 1
         self.execute()
@@ -229,8 +232,13 @@ class CPU:
             self.step()
 
     def format_registers(self):
-        row1 = " ".join(f"R{i:X}:{self.registers[i]:02X}" for i in range(8))
-        row2 = " ".join(f"R{i:X}:{self.registers[i]:02X}" for i in range(8, 16))
+        row1 = " ".join(
+            f"R{i:X}:{self.registers[i]:02X}" for i in range(8)
+        )
+        row2 = " ".join(
+            f"R{i:X}:{self.registers[i]:02X}" for i in range(8, 16)
+        )
+
         return f"{row1}\n{row2}"
 
     def get_final_state(self):
