@@ -14,7 +14,7 @@ def decode_float8(bits):
         value = -value
 
     return value
-
+//
 def encode_float(number):
     if number == 0:
         return 0
