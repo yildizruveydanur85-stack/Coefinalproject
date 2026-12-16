@@ -1,0 +1,2 @@
+python vole.py tests/test_B1_overflow.txt > tests/test_B1_overflow.expected.txt
+python vole.py tests/test_B2_jump_logic.txt > tests/test_B2_jump_logic.expected.txt
