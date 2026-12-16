@@ -1,0 +1,30 @@
+16.12.2026 | Yüsra Beyazyıldız | Merge branch 'main' of https://github.com/yildizruveydanur85-stack/Coefinalproject | 586a13192d43df13761a7cb2148573d944eef629
+16.12.2026 | Yüsra Beyazyıldız | Update cpu.py trace formatting and add Role B test cases | 2187d8300da87840e7fde175396d30d09a29b9e9
+16.12.2026 | Rüveyda Nur Yıldız | Complete contribution log | b1849c83a8733d66a4363999116f5e67fb22602b
+16.12.2026 | Rüveyda Nur Yıldız | Add contribution log template | 0ac0904c53c438a7430454337e6d5978794e3ce9
+16.12.2026 | Rüveyda Nur Yıldız | Update project documentation | 65bafbccc6384df89aee842e95fafabdc633319c
+16.12.2026 | Rüveyda Nur Yıldız | Add automated test runner | d6448cdb523b99919b8957cb83e27e7c8be6112f
+16.12.2026 | Rüveyda Nur Yıldız | Add Float8 integration test programs | 0418fd940b3098f4ae69f3eac43da104ca9500b2
+16.12.2026 | Rüveyda Nur Yıldız | Update Float8 encoding and tests | 11f75bc2d0ebf9c6d225997d9216a8a5316466d3
+15.12.2026 | yildizruveydanur85-stack | Fix formatting issue in float8.py | cee94c2cfabf6fe84c8d523dce7ba5cde791a808
+16.12.2026 | Gizem Gencalioglu | Merge remote-tracking branch 'origin/main' | 65fff82400cb651efe03ba040050a73bbccf7186
+14.12.2026 | Gizem Gencalioglu | Complete Role A memory loader and output tests | fc4fcb4d0fa17fdfa20107fc8a65c97632389782
+14.12.2026 | Yüsra Beyazyıldız | Update HALT and error trace formatting in cpu.py | 2308767ac24a656f031cfd58a59dcc68b3577b8e
+14.12.2026 | Yüsra Beyazyıldız | Add end-to-end demo program demo.txt | 68c06d032d408ce92ee56b184dd1055344428aeb
+12.12.2026 | Yüsra Beyazyıldız | Rename test_cpu.py and add edge-case test | 4c248be0ee3dbfc4340662e5787069c916a0745e
+07.12.2026 | Yüsra Beyazyıldız | Add CPU unit tests | f51e942e400ac697c8358af950a39176d4e2c89b
+07.12.2026 | Gizem Gencalioglu | Add .gitignore for Python cache files | e3a16e56d8e58eda3d8e87fdd8c74d742078e722
+07.12.2026 | Gizem Gencalioglu | Fix 4-digit value handling in loader | d607e74cbfcc70b9368e9ca787de9e5b072a6bd8
+07.12.2026 | Gizem Gencalioglu | Connect CPU and print output, trace and final state | ba5b320997e88336737ab5b86b7ba005822ed18a
+07.12.2026 | Gizem Gencalioglu | Load program and report loader errors in vole.py | cd822e49c1ada72954ca01eb0f4e9779a1f72b1e
+07.12.2026 | Gizem Gencalioglu | Add parse_start for --start argument | 26af2599d151cf482d2131841914f284e7ce6d65
+07.12.2026 | Gizem Gencalioglu | Add command line arguments to vole.py | 030c7522990e9878adfbd7c862802f02ebaec098
+06.12.2026 | Rüveyda Nur Yıldız | Merge branch 'main' of https://github.com/yildizruveydanur85-stack/Coefinalproject | 309dd899502862e8702bda714c69ac3bf75976c6
+06.12.2026 | Rüveyda Nur Yıldız | Add Float8 implementation and tests | db3675f40c6df004abdd27f178db47b3bc41695b
+06.12.2026 | Yüsra Beyazyıldız | Update cpu.py | 96f36cb640181fdbd195ad0fb35e6b3d800687d4
+06.12.2026 | Yüsra Beyazyıldız | Update cpu.py | 1929ec484dff8c83cd4bf3168510e39c332beb99
+06.12.2026 | Gizem Gencalioglu | Harden loader: BOM support, reset before load | fec0f580b58d68afb3e2384f32d7d0d8aa73bc89
+06.12.2026 | Yüsra Beyazyıldız | Merge branch 'main' of https://github.com/yildizruveydanur85-stack/Coefinalproject | b5f9ec75a437676d4358a65e084a50c620dd8007
+06.12.2026 | Yüsra Beyazyıldız | Create cpu.py | 4210e80410482f30809736a6998bfcf1fb6653ab
+06.12.2026 | Gizem Gencalioglu | Add memory.py and vole.py skeleton | 6126fdb5f35cadc6364b464fd8fd51591e2c9436
+06.12.2026 | yildizruveydanur85-stack | Initial commit | dc673e43fd93e37f2f205adc779ed9abc367e627
